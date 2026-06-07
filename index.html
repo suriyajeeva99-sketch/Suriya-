@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Suriya Padmanaban – Finance & Accounting Professional</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --ink: #0d1117;
+      --paper: #f5f0e8;
+      --accent: #c8913a;
+      --accent-light: #e8b86d;
+      --muted: #6b6560;
+      --rule: #d4cfc5;
+      --card: #faf7f2;
+      --highlight: #1a3a2a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE TEXTURE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(245, 240, 232, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 4rem 6rem 4rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .hero-tag::before {
+      content: '';
+      width: 2rem;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 6vw, 5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 .accent { color: var(--accent); }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: var(--muted);
+      max-width: 420px;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-contacts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .hero-contacts a {
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: color 0.2s;
+    }
+
+    .hero-contacts a:hover { color: var(--accent); }
+
+    .hero-contacts svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+    .btn-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.75rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      transition: all 0.25s;
+      cursor: pointer;
+    }
+
+    .btn-filled {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .hero-right {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-graphic {
+      position: absolute;
+      inset: 0;
+      background: var(--highlight);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 4rem;
+    }
+
+    .stat-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+
+    .stat-item {
+      border-left: 2px solid var(--accent);
+      padding-left: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards;
+    }
+
+    .stat-item:nth-child(1) { animation-delay: 0.3s; }
+    .stat-item:nth-child(2) { animation-delay: 0.5s; }
+    .stat-item:nth-child(3) { animation-delay: 0.7s; }
+    .stat-item:nth-child(4) { animation-delay: 0.9s; }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--accent-light);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: rgba(245,240,232,0.6);
+      letter-spacing: 0.05em;
+      margin-top: 0.3rem;
+    }
+
+    .deco-line {
+      position: absolute;
+      bottom: 3rem;
+      left: 4rem;
+      right: 4rem;
+      height: 1px;
+      background: rgba(200,145,58,0.3);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── SECTIONS ─── */
+    section {
+      padding: 6rem 4rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-rule {
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+
+    /* ─── SUMMARY BAND ─── */
+    #about {
+      background: var(--card);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .summary-text {
+      max-width: 800px;
+      font-size: 1.12rem;
+      font-weight: 300;
+      line-height: 1.85;
+      color: #2a2520;
+    }
+
+    .summary-text strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .award-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 2rem;
+      padding: 0.6rem 1.2rem;
+      background: var(--highlight);
+      color: var(--accent-light);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── EXPERIENCE ─── */
+    #experience { background: var(--paper); }
+
+    .exp-grid {
+      display: grid;
+      gap: 2px;
+    }
+
+    .exp-card {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      padding: 2.5rem 3rem;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 3rem;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .exp-card:hover {
+      border-color: var(--accent);
+      box-shadow: 4px 4px 0 var(--accent);
+    }
+
+    .exp-meta { padding-top: 0.2rem; }
+
+    .exp-period {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .exp-company {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.3rem;
+    }
+
+    .exp-location {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .exp-role {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      letter-spacing: -0.01em;
+    }
+
+    .exp-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .exp-bullets li {
+      font-size: 0.9rem;
+      font-weight: 300;
+      line-height: 1.65;
+      color: #3a3530;
+      padding-left: 1.2rem;
+      position: relative;
+    }
+
+    .exp-bullets li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* ─── PROJECT ─── */
+    #project { background: var(--highlight); }
+
+    #project .section-title { color: var(--paper); }
+    #project .section-num { color: var(--accent-light); }
+    #project .section-rule { background: rgba(245,240,232,0.15); }
+
+    .project-card {
+      background: rgba(245,240,232,0.06);
+      border: 1px solid rgba(200,145,58,0.3);
+      padding: 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+
+    .project-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .project-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--paper);
+      margin-bottom: 1rem;
+    }
+
+    .project-org {
+      font-size: 0.82rem;
+      color: rgba(245,240,232,0.5);
+      margin-bottom: 1.5rem;
+    }
+
+    .challenge-box, .solution-box {
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .challenge-box {
+      border-left: 2px solid #c0392b;
+      background: rgba(192,57,43,0.08);
+    }
+
+    .solution-box {
+      border-left: 2px solid var(--accent);
+      background: rgba(200,145,58,0.08);
+    }
+
+    .box-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+      color: rgba(245,240,232,0.5);
+    }
+
+    .box-text {
+      font-size: 0.88rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: rgba(245,240,232,0.85);
+    }
+
+    .proj-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: 0.5rem;
+    }
+
+    .proj-list li {
+      font-size: 0.86rem;
+      font-weight: 300;
+      line-height: 1.65;
+      color: rgba(245,240,232,0.82);
+      padding-left: 1.4rem;
+      position: relative;
+    }
+
+    .proj-list li::before {
+      content: '✕';
+      position: absolute;
+      left: 0;
+      color: #c0392b;
+      font-size: 0.7rem;
+      top: 0.2rem;
+    }
+
+    .proj-list-gold li::before {
+      content: '✓';
+      color: var(--accent-light);
+      font-size: 0.8rem;
+    }
+
+    .proj-list li strong { color: var(--accent-light); font-weight: 600; }
+
+    /* ─── SKILLS ─── */
+    #skills { background: var(--paper); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .skill-group {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      padding: 2rem 2rem 2.5rem;
+    }
+
+    .skill-group-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .skill-tag {
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.4rem 0.9rem;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      color: var(--ink);
+      transition: all 0.2s;
+    }
+
+    .skill-tag:hover {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    /* ─── EDUCATION ─── */
+    #education {
+      background: var(--card);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .edu-timeline {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+
+    .edu-item {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 2rem 2.5rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .edu-item:hover {
+      border-color: var(--accent);
+      box-shadow: 3px 3px 0 var(--accent);
+    }
+
+    .edu-year {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+
+    .edu-degree {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .edu-inst {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .edu-grade {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--highlight);
+    }
+
+    /* ─── CERTIFICATIONS ─── */
+    #certifications { background: var(--paper); }
+
+    .cert-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .cert-item {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .cert-item:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .cert-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--highlight);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cert-icon svg { width: 16px; height: 16px; fill: var(--accent-light); }
+
+    .cert-name {
+      font-size: 0.88rem;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .cert-source {
+      font-size: 0.75rem;
+      color: var(--accent);
+      margin-top: 0.3rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    a.cert-item { text-decoration: none; cursor: pointer; }
+    a.cert-item:hover .cert-name { color: var(--accent); }
+
+    .skill-tag.active {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--accent);
+      box-shadow: 3px 3px 0 var(--accent);
+    }
+
+    /* ─── CONTACT / FOOTER ─── */
+    footer {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 4rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+      border-top: 3px solid var(--accent);
+    }
+
+    .footer-left h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-left p {
+      font-size: 0.88rem;
+      color: rgba(245,240,232,0.5);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      align-items: flex-end;
+    }
+
+    .footer-links a {
+      font-size: 0.88rem;
+      color: rgba(245,240,232,0.7);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--accent-light); }
+
+    /* ─── SCROLL ANIMATIONS ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 8rem 1.5rem 4rem; }
+      section { padding: 4rem 1.5rem; }
+      .exp-card { grid-template-columns: 1fr; gap: 1.2rem; }
+      .project-card { grid-template-columns: 1fr; gap: 2rem; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .edu-timeline { grid-template-columns: 1fr; }
+      footer { flex-direction: column; align-items: flex-start; }
+      .footer-links { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">SP</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#project">Project</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding:0">
+  <div class="hero-left">
+    <div class="hero-tag">Finance &amp; Accounting Professional</div>
+    <h1>Suriya<br/><span class="accent">Padmanaban</span></h1>
+    <p class="hero-subtitle">Fixed Asset Specialist &amp; SAP-powered finance professional with a track record of zero-compliance-issue closings and client-recognized delivery at Wipro Limited.</p>
+    <div class="hero-contacts">
+      <a href="mailto:suriyajeeva99@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        suriyajeeva99@gmail.com
+      </a>
+      <a href="tel:+919789878211">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.81a2 2 0 0 1-.45 2.11L7.91 8.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.56 2.81.69A2 2 0 0 1 22 16.92z"/></svg>
+        +91 97898 78211
+      </a>
+      <a href="https://www.linkedin.com/in/suriya-padmanaban" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        linkedin.com/in/suriya-padmanaban
+      </a>
+      <a href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Chennai, India
+      </a>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn-filled" href="mailto:suriyajeeva99@gmail.com">Get In Touch</a>
+      <a class="btn" href="https://www.linkedin.com/in/suriya-padmanaban" target="_blank">LinkedIn ↗</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-graphic">
+      <div class="stat-stack">
+        <div class="stat-item">
+          <div class="stat-num">2+</div>
+          <div class="stat-label">Years at Wipro Limited</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">0</div>
+          <div class="stat-label">Compliance Issues in Closings</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">SAP</div>
+          <div class="stat-label">ERP &amp; Ariba Proficiency</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">7.81</div>
+          <div class="stat-label">M.Com CGPA — Loyola College</div>
+        </div>
+      </div>
+      <div class="deco-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header reveal">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Professional Summary</h2>
+    <div class="section-rule"></div>
+  </div>
+  <p class="summary-text reveal">
+    Results-driven Finance and Accounting professional with <strong>2+ years of experience at Wipro Limited</strong>, 
+    specializing in <strong>Fixed Asset accounting</strong>, <strong>SAP-based financial operations</strong>, and 
+    <strong>Procure-to-Pay (PTP) processes</strong>. Proven ability to streamline workflows, enhance accuracy, 
+    and deliver measurable process improvements. Adept at cross-functional collaboration, client relationship 
+    management, and driving operational efficiency.
+  </p>
+  <div class="award-badge reveal">
+    🏆 &nbsp;Wipro 5 Habits Champion — Awarded for sustained business impact &amp; client-focused delivery
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header reveal">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Experience</h2>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="exp-grid">
+    <!-- Role 1 -->
+    <div class="exp-card reveal">
+      <div class="exp-meta">
+        <div class="exp-period">Jan 2024 – Present</div>
+        <div class="exp-company">Wipro Limited</div>
+        <div class="exp-location">Chennai, India</div>
+      </div>
+      <div>
+        <div class="exp-role">Fixed Asset Officer</div>
+        <ul class="exp-bullets">
+          <li>Managed end-to-end Fixed Asset accounting lifecycle including project creation, asset classification, asset creation, and capitalization in SAP.</li>
+          <li>Executed monthly depreciation runs and settlement runs; led quarterly roll-forward activities with zero compliance issues.</li>
+          <li>Handled asset retirement and disposal activities, ensuring full accounting accuracy and regulatory compliance.</li>
+          <li>Maintained strong client relationships through proactive communication and timely support; received formal client appreciation.</li>
+          <li>Supported team operations and mentored peers on process-related activities, contributing to overall team performance.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Role 2 -->
+    <div class="exp-card reveal">
+      <div class="exp-meta">
+        <div class="exp-period">Jul 2023 – Jan 2024</div>
+        <div class="exp-company">Wipro Limited</div>
+        <div class="exp-location">Chennai, India</div>
+      </div>
+      <div>
+        <div class="exp-role">Procure to Pay Analyst</div>
+        <ul class="exp-bullets">
+          <li>Processed vendor invoices accurately and efficiently within PTP operations, maintaining high SLA compliance.</li>
+          <li>Provided helpdesk support by resolving vendor and internal queries, ensuring timely and accurate invoice lifecycle management.</li>
+          <li>Collaborated with cross-functional teams to identify and resolve bottlenecks in the procure-to-pay workflow.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT -->
+<section id="project">
+  <div class="section-header reveal">
+    <span class="section-num" style="color:var(--accent-light)">03</span>
+    <h2 class="section-title" style="color:var(--paper)">Key Project</h2>
+    <div class="section-rule" style="background:rgba(245,240,232,0.15)"></div>
+  </div>
+
+  <div class="project-card reveal">
+    <div>
+      <div class="project-label">Process Improvement Initiative</div>
+      <div class="project-title">SAP Asset Sorting Optimization</div>
+      <div class="project-org">Wipro Limited · Chennai, India</div>
+      <p style="font-size:0.88rem;font-weight:300;color:rgba(245,240,232,0.75);line-height:1.7;margin-bottom:1.5rem;">
+        Prior to SAP asset creation, multiple operational delays and manual dependencies during the sorting activity were impacting turnaround time and accounting accuracy across the fixed asset lifecycle.
+      </p>
+      <div class="challenge-box">
+        <div class="box-label">⚠ Key Challenges</div>
+        <ul class="proj-list">
+          <li>Missing invoice attachments in SAP Ariba, causing processing holds and verification delays</li>
+          <li>Delayed vendor responses for invoice submission, disrupting the asset creation timeline</li>
+          <li>Spend variances between SAP Ariba and SAP ERP, requiring repeated reconciliation cycles</li>
+          <li>Incomplete or unclear PO descriptions making asset identification and classification ambiguous</li>
+          <li>Frequent real-estate follow-ups required for correct asset class determination</li>
+          <li>High manual effort in identifying the correct asset class and asset name for each line item</li>
+        </ul>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;justify-content:center;">
+      <div class="solution-box">
+        <div class="box-label">✦ Solutions Implemented</div>
+        <ul class="proj-list proj-list-gold">
+          <li>Standardized item-wise PO descriptions to ensure clear, consistent asset identification at the line-item level</li>
+          <li>Enforced a compliance rule requiring Business Units to attach invoices in SAP Ariba before processing could begin</li>
+          <li>Introduced unique asset category codes in PO line items — e.g., <strong>F&amp;F</strong> for Furniture &amp; Fixtures, <strong>LHI</strong> for Leasehold Improvements — enabling instant classification</li>
+          <li>Reduced dependency on invoice verification and cross-team follow-ups through upfront data discipline</li>
+          <li>Proposed a unique PO series per asset category to further improve classification accuracy and processing efficiency</li>
+          <li>Minimized manual verification effort, significantly improving turnaround time for SAP asset creation</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header reveal">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Skills</h2>
+    <div class="section-rule"></div>
+  </div>
+
+  <p style="font-size:0.82rem;color:var(--muted);margin-bottom:2rem;font-style:italic;">Click any skill to learn more ↓</p>
+
+  <div class="skills-grid">
+    <!-- Technical Tools -->
+    <div class="skill-group reveal">
+      <div class="skill-group-title">Technical Tools</div>
+      <div class="skill-tags">
+        <span class="skill-tag" data-skill="sap-erp">SAP ERP</span>
+        <span class="skill-tag" data-skill="sap-ariba">SAP Ariba</span>
+        <span class="skill-tag" data-skill="ms-excel">MS Excel</span>
+        <span class="skill-tag" data-skill="ms-office">MS Office Suite</span>
+        <span class="skill-tag" data-skill="ptp-ops">PTP Operations</span>
+      </div>
+    </div>
+    <!-- Finance Expertise -->
+    <div class="skill-group reveal">
+      <div class="skill-group-title">Finance Expertise</div>
+      <div class="skill-tags">
+        <span class="skill-tag" data-skill="fixed-asset">Fixed Asset Accounting</span>
+        <span class="skill-tag" data-skill="capitalization">Asset Capitalization</span>
+        <span class="skill-tag" data-skill="depreciation">Depreciation</span>
+        <span class="skill-tag" data-skill="invoice">Invoice Processing</span>
+        <span class="skill-tag" data-skill="fsa">Financial Statement Analysis</span>
+        <span class="skill-tag" data-skill="month-end">Month-End Close</span>
+      </div>
+    </div>
+    <!-- Soft Skills -->
+    <div class="skill-group reveal">
+      <div class="skill-group-title">Soft Skills</div>
+      <div class="skill-tags">
+        <span class="skill-tag" data-skill="leadership">Team Leadership</span>
+        <span class="skill-tag" data-skill="client-rel">Client Relations</span>
+        <span class="skill-tag" data-skill="problem-solving">Problem Solving</span>
+        <span class="skill-tag" data-skill="time-mgmt">Time Management</span>
+        <span class="skill-tag" data-skill="quick-learner">Quick Learner</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Skill Modal Overlay -->
+  <div id="skill-overlay" onclick="closeSkillModal()" style="display:none;position:fixed;inset:0;background:rgba(13,17,23,0.65);z-index:200;backdrop-filter:blur(4px);"></div>
+  <div id="skill-modal" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:201;background:var(--card);border:1px solid var(--accent);max-width:480px;width:90%;padding:2.5rem;box-shadow:8px 8px 0 var(--accent);">
+    <button onclick="closeSkillModal()" style="position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--muted);">×</button>
+    <div id="skill-modal-tag" style="font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);margin-bottom:0.6rem;"></div>
+    <div id="skill-modal-title" style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;margin-bottom:1rem;"></div>
+    <div id="skill-modal-body" style="font-size:0.9rem;font-weight:300;line-height:1.75;color:#3a3530;"></div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header reveal">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Education</h2>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="edu-timeline">
+    <div class="edu-item reveal">
+      <div class="edu-year">2021 – 2023</div>
+      <div class="edu-degree">Master of Commerce (M.Com)</div>
+      <div class="edu-inst">Loyola College, Chennai</div>
+      <div class="edu-grade">CGPA: 7.81 / 10</div>
+    </div>
+    <div class="edu-item reveal">
+      <div class="edu-year">2018 – 2021</div>
+      <div class="edu-degree">Bachelor of Commerce (B.Com)</div>
+      <div class="edu-inst">Loyola College, Chennai</div>
+      <div class="edu-grade">CGPA: 7.67 / 10</div>
+    </div>
+    <div class="edu-item reveal">
+      <div class="edu-year">2018</div>
+      <div class="edu-degree">Class XII – Tamil Nadu State Board</div>
+      <div class="edu-inst">St. Mary's Matric Hr. Sec. School, Guduvancheri</div>
+      <div class="edu-grade">91.6%</div>
+    </div>
+    <div class="edu-item reveal">
+      <div class="edu-year">2016</div>
+      <div class="edu-degree">Class X – Tamil Nadu State Board</div>
+      <div class="edu-inst">St. Mary's Matric Hr. Sec. School, Guduvancheri</div>
+      <div class="edu-grade">91.8%</div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-header reveal">
+    <span class="section-num">06</span>
+    <h2 class="section-title">Certifications</h2>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="cert-list">
+    <a class="cert-item reveal" href="https://www.udemy.com/certificate/UC-3249687b-b069-4bb0-a316-d2f1f2216d0c/" target="_blank" rel="noopener">
+      <div class="cert-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <div>
+        <div class="cert-name">The Complete Financial Analyst Course 2026</div>
+        <div class="cert-source">Udemy · View Certificate ↗</div>
+      </div>
+    </a>
+    <a class="cert-item reveal" href="https://www.coursera.org/account/accomplishments/certificate/XTUT7QWA3DCW" target="_blank" rel="noopener">
+      <div class="cert-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <div>
+        <div class="cert-name">Financial Markets – Yale University</div>
+        <div class="cert-source">Coursera · View Certificate ↗</div>
+      </div>
+    </a>
+    <a class="cert-item reveal" href="https://www.udemy.com/certificate/UC-3249687b-b069-4bb0-a316-d2f1f2216d0c/" target="_blank" rel="noopener">
+      <div class="cert-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <div>
+        <div class="cert-name">Accounting &amp; Financial Statement Analysis: Complete Training</div>
+        <div class="cert-source">Udemy · View Certificate ↗</div>
+      </div>
+    </a>
+    <a class="cert-item reveal" href="https://www.udemy.com/certificate/UC-b4a1f7f5-6ed2-4c65-9789-c29f5e14ec98/" target="_blank" rel="noopener">
+      <div class="cert-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <div>
+        <div class="cert-name">Claude for Work: Learn to Work Faster and Smarter</div>
+        <div class="cert-source">Udemy · View Certificate ↗</div>
+      </div>
+    </a>
+    <a class="cert-item reveal" href="https://courses.edx.org/certificates/c2772f95860a414da93181ee87dd01eb" target="_blank" rel="noopener">
+      <div class="cert-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <div>
+        <div class="cert-name">AI for Everyone: Master the Basics</div>
+        <div class="cert-source">edX · View Certificate ↗</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <h2>Let's Connect</h2>
+    <p>Open to new opportunities in Finance &amp; Accounting</p>
+  </div>
+  <div class="footer-links">
+    <a href="mailto:suriyajeeva99@gmail.com">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      suriyajeeva99@gmail.com
+    </a>
+    <a href="tel:+919789878211">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.81a2 2 0 0 1-.45 2.11L7.91 8.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.56 2.81.69A2 2 0 0 1 22 16.92z"/></svg>
+      +91 97898 78211
+    </a>
+    <a href="https://www.linkedin.com/in/suriya-padmanaban" target="_blank">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn Profile
+    </a>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Skill data
+  const skills = {
+    'sap-erp': {
+      group: 'Technical Tools',
+      title: 'SAP ERP (S/4HANA)',
+      body: 'Possess strong knowledge of SAP ERP, specifically <strong>S/4HANA</strong>, with hands-on experience in Fixed Asset-related transaction codes (TCodes) — covering the entire asset lifecycle from <strong>creation to retirement</strong>, including capitalization, transfers, depreciation runs, and settlement.'
+    },
+    'sap-ariba': {
+      group: 'Technical Tools',
+      title: 'SAP Ariba',
+      body: 'Hands-on experience with <strong>SAP Ariba Spend Management</strong>, including end-to-end invoice processing for both indirect PO-based and non-PO vendor invoices in the Buying Hub. Skilled in navigating key capabilities and functionalities across the full SAP Ariba suite.'
+    },
+    'ms-excel': {
+      group: 'Technical Tools',
+      title: 'MS Excel',
+      body: 'Proficient in MS Excel across a wide range — from basic formulas to advanced data analysis tools including <strong>Conditional Formatting, Pivot Tables, VLOOKUP, XLOOKUP</strong>, and conditional summary functions such as <strong>SUMIF</strong> and <strong>COUNTIF</strong>.'
+    },
+    'ms-office': {
+      group: 'Technical Tools',
+      title: 'MS Office Suite',
+      body: 'Advanced proficiency in <strong>Excel</strong> (formulas, Conditional Formatting, Pivot Tables, VLOOKUP/XLOOKUP, SUMIF/COUNTIF), strong working knowledge of <strong>Word</strong> (document formatting, templates) and <strong>PowerPoint</strong> (presentation design, slide decks).'
+    },
+    'ptp-ops': {
+      group: 'Technical Tools',
+      title: 'PTP Operations',
+      body: 'Processed vendor invoices and resolved helpdesk queries in SAP Ariba to enable timely, accurate payment cycles — while maintaining <strong>high accuracy across high-volume transaction batches</strong> and supporting the full procure-to-pay workflow.'
+    },
+    'fixed-asset': {
+      group: 'Finance Expertise',
+      title: 'Fixed Asset Accounting',
+      body: 'Managed end-to-end fixed asset processes in SAP S/4HANA, including <strong>asset creation, capitalization, transfers, depreciation runs, and asset retirement</strong>. Proficient in key TCodes for accurate asset tracking and month-end closing activities.'
+    },
+    'capitalization': {
+      group: 'Finance Expertise',
+      title: 'Asset Capitalization',
+      body: 'Perform <strong>pre-capitalization sorting activities</strong> to segregate assets by nature, type, and useful life. Upon client approval, execute capitalization in SAP by creating the asset master record and posting the capitalization entry accurately.'
+    },
+    'depreciation': {
+      group: 'Finance Expertise',
+      title: 'Depreciation',
+      body: 'Perform monthly depreciation activities for <strong>North America, Asia, and Europe</strong> regions using the Straight Line method. Execute test and final runs using <strong>AUVA and AFAB</strong> TCodes upon client confirmation, ensuring zero errors before month-end close.'
+    },
+    'invoice': {
+      group: 'Finance Expertise',
+      title: 'Invoice Processing',
+      body: 'Processed <strong>600+ vendor invoices monthly</strong> with 98%+ SLA compliance across PTP operations. Performed three-way <strong>PO–GR–invoice matching</strong> and vendor reconciliation, reducing mismatches and improving payment cycle accuracy at scale.'
+    },
+    'fsa': {
+      group: 'Finance Expertise',
+      title: 'Financial Statement Analysis',
+      body: 'Performed comprehensive analysis within Fixed Asset processes — including <strong>depreciation run error identification, variance analysis</strong>, and <strong>rollforward variance reconciliation</strong> — ensuring data integrity and reporting accuracy across periods.'
+    },
+    'month-end': {
+      group: 'Finance Expertise',
+      title: 'Month-End Close',
+      body: 'Execute comprehensive month-end close activities in SAP S/4HANA: <strong>monthly depreciation runs, capital settlement runs, and aging reports</strong>. Manage quarterly deliverables including rollforward reports, asset retirements, and CIP write-offs — all with zero compliance issues.'
+    },
+    'leadership': {
+      group: 'Soft Skills',
+      title: 'Team Leadership',
+      body: 'Demonstrated leadership by <strong>managing team operations, taking ownership</strong> of process responsibilities, driving accountability, and providing training to team members — while maintaining quality delivery on all personal deliverables simultaneously.'
+    },
+    'client-rel': {
+      group: 'Soft Skills',
+      title: 'Client Relations',
+      body: 'Maintained strong client relationships through <strong>responsive query management and task prioritization</strong> to address client needs effectively — earning formal appreciation from clients for service quality and professional communication.'
+    },
+    'problem-solving': {
+      group: 'Soft Skills',
+      title: 'Problem Solving',
+      body: 'Identify <strong>root causes of issues through detailed analysis</strong> and implement effective, lasting solutions — as demonstrated by the SAP asset sorting optimization initiative that reduced delays and manual effort across the fixed asset lifecycle.'
+    },
+    'time-mgmt': {
+      group: 'Soft Skills',
+      title: 'Time Management',
+      body: 'Effectively prioritize and manage <strong>multiple concurrent tasks</strong> to consistently meet deadlines — maintaining high quality and accuracy across all deliverables including month-end close, client queries, and team support responsibilities.'
+    },
+    'quick-learner': {
+      group: 'Soft Skills',
+      title: 'Quick Learner',
+      body: 'Quickly mastered <strong>SAP S/4HANA, SAP Ariba</strong>, and various Fixed Asset processes, demonstrating the ability to adapt to new tools and methodologies with minimal ramp-up time — transitioning seamlessly from PTP Analyst to Fixed Asset Officer within the first year.'
+    }
+  };
+
+  let activeTag = null;
+
+  document.querySelectorAll('.skill-tag[data-skill]').forEach(tag => {
+    tag.style.cursor = 'pointer';
+    tag.addEventListener('click', () => {
+      const key = tag.getAttribute('data-skill');
+      const data = skills[key];
+      if (!data) return;
+      if (activeTag) activeTag.classList.remove('active');
+      tag.classList.add('active');
+      activeTag = tag;
+      document.getElementById('skill-modal-tag').textContent = data.group;
+      document.getElementById('skill-modal-title').textContent = data.title;
+      document.getElementById('skill-modal-body').innerHTML = data.body;
+      document.getElementById('skill-overlay').style.display = 'block';
+      document.getElementById('skill-modal').style.display = 'block';
+    });
+  });
+
+  function closeSkillModal() {
+    document.getElementById('skill-overlay').style.display = 'none';
+    document.getElementById('skill-modal').style.display = 'none';
+    if (activeTag) { activeTag.classList.remove('active'); activeTag = null; }
+  }
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSkillModal(); });
+</script>
+</body>
+</html>
